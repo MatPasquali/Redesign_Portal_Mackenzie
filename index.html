@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Mackenzie — Redesign</title>
+  <meta name="description" content="Redesign conceitual do Portal Mackenzie com foco em usabilidade, responsividade e acesso rápido ao Portal do Aluno, Moodle e pesquisa." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <header class="site-header" id="topo">
+    <div class="container header-top">
+      <a href="#topo" class="brand" aria-label="Página inicial do Portal Mackenzie">
+        <img class="brand-logo" src="logo-mackenzie.png" alt="Mackenzie" />
+        <div class="brand-text">
+          <strong>Portal Mackenzie</strong>
+          <span>Redesign com foco em usabilidade</span>
+        </div>
+      </a>
+
+      <div class="header-actions desktop-only">
+        <div class="header-icon-row" aria-label="Ações rápidas do cabeçalho">
+          <button class="icon-button theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false" title="Alternar tema">
+            <svg class="theme-icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3c0 5 4 9 9 9 .27 0 .53-.01.79-.21Z"></path>
+            </svg>
+            <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </button>
+          <button class="icon-button search-trigger" type="button" aria-label="Abrir pesquisa" aria-expanded="false" aria-controls="painel-pesquisa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="header-shortcuts-row">
+          <a class="quick-action primary" href="https://institutopresbiteriano166326.rm.cloudtotvs.com.br/FrameHTML/Web/App/Edu/PortalEducacional/login/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Portal do Aluno em nova aba">
+            <span class="quick-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21a8 8 0 0 0-16 0"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span>Portal do Aluno</span>
+          </a>
+          <a class="quick-action secondary" href="https://www.mackenzie.br/aluno-e-antigo-aluno/moodle/moodle" target="_blank" rel="noopener noreferrer" aria-label="Abrir Moodle em nova aba">
+            <span class="quick-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 7.5 12 3l9 4.5-9 4.5L3 7.5Z"></path>
+                <path d="M7 10v4.5c0 1.8 2.2 3.5 5 3.5s5-1.7 5-3.5V10"></path>
+              </svg>
+            </span>
+            <span>Moodle</span>
+          </a>
+        </div>
+      </div>
+
+      <button class="menu-toggle mobile-only" type="button" aria-expanded="false" aria-controls="menu-mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span class="sr-only">Abrir menu</span>
+      </button>
+    </div>
+
+    <nav class="site-nav desktop-only" aria-label="Principal">
+      <div class="container nav-inner">
+        <a href="#areas">Áreas</a>
+        <a href="#acessos">Acessos rápidos</a>
+        <a href="#noticias">Notícias</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#suporte">Suporte</a>
+      </div>
+    </nav>
+
+    <div class="search-panel" id="painel-pesquisa" hidden>
+      <div class="container search-panel-inner">
+        <label class="search-field" for="site-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="site-search" type="search" placeholder="Pesquisar cursos, notícias, serviços, calendário..." autocomplete="off" />
+        </label>
+        <div class="search-results" id="search-results" role="listbox" aria-label="Resultados de pesquisa"></div>
+      </div>
+    </div>
+
+    <div class="mobile-drawer mobile-only" id="menu-mobile" hidden>
+      <div class="mobile-drawer-content">
+        <div class="mobile-search-row">
+          <button class="icon-button theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false" title="Alternar tema">
+            <svg class="theme-icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3c0 5 4 9 9 9 .27 0 .53-.01.79-.21Z"></path>
+            </svg>
+            <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </button>
+          <button class="icon-button search-trigger" type="button" aria-label="Abrir pesquisa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <span>Pesquisa rápida</span>
+        </div>
+        <div class="mobile-shortcuts">
+          <a class="quick-action primary" href="https://institutopresbiteriano166326.rm.cloudtotvs.com.br/FrameHTML/Web/App/Edu/PortalEducacional/login/" target="_blank" rel="noopener noreferrer">
+            <span class="quick-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21a8 8 0 0 0-16 0"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span>Portal do Aluno</span>
+          </a>
+          <a class="quick-action secondary" href="https://www.mackenzie.br/aluno-e-antigo-aluno/moodle/moodle" target="_blank" rel="noopener noreferrer">
+            <span class="quick-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 7.5 12 3l9 4.5-9 4.5L3 7.5Z"></path>
+                <path d="M7 10v4.5c0 1.8 2.2 3.5 5 3.5s5-1.7 5-3.5V10"></path>
+              </svg>
+            </span>
+            <span>Moodle</span>
+          </a>
+        </div>
+        <nav class="mobile-nav" aria-label="Principal no celular">
+          <a href="#areas">Áreas</a>
+          <a href="#acessos">Acessos rápidos</a>
+          <a href="#noticias">Notícias</a>
+          <a href="#eventos">Eventos</a>
+          <a href="#suporte">Suporte</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Portal institucional redesenhado</p>
+          <h1>Menos ruído, mais acesso rápido ao que realmente importa.</h1>
+          <p class="hero-text">
+            Uma home pensada para reduzir sobrecarga cognitiva, priorizar tarefas frequentes e facilitar a navegação em qualquer tela.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://institutopresbiteriano166326.rm.cloudtotvs.com.br/FrameHTML/Web/App/Edu/PortalEducacional/login/" target="_blank" rel="noopener noreferrer">
+              Entrar no Portal do Aluno
+            </a>
+            <a class="btn btn-secondary" href="https://www.mackenzie.br/aluno-e-antigo-aluno/moodle/moodle" target="_blank" rel="noopener noreferrer">
+              Acessar o Moodle
+            </a>
+          </div>
+
+          <ul class="hero-metrics" aria-label="Benefícios da proposta">
+            <li>
+              <strong>3 atalhos</strong>
+              <span>Pesquisa, Portal do Aluno e Moodle em destaque</span>
+            </li>
+            <li>
+              <strong>Layout responsivo</strong>
+              <span>Fluxo consistente em desktop, tablet e celular</span>
+            </li>
+            <li>
+              <strong>Hierarquia clara</strong>
+              <span>Navegação por intenção de uso, não por excesso de links</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-panel" aria-label="Painel de destaque do portal">
+          <div class="hero-panel-top">
+            <span class="status-dot"></span>
+            <span>Serviços acadêmicos centrais</span>
+          </div>
+          <div class="hero-shortcuts">
+            <a class="shortcut-card accent" href="https://institutopresbiteriano166326.rm.cloudtotvs.com.br/FrameHTML/Web/App/Edu/PortalEducacional/login/" target="_blank" rel="noopener noreferrer">
+              <div>
+                <h2>Portal do Aluno</h2>
+                <p>Matrícula, financeiro, documentos e acompanhamento acadêmico.</p>
+              </div>
+              <span>↗</span>
+            </a>
+            <a class="shortcut-card" href="https://www.mackenzie.br/aluno-e-antigo-aluno/moodle/moodle" target="_blank" rel="noopener noreferrer">
+              <div>
+                <h2>Moodle</h2>
+                <p>Ambiente virtual de aprendizagem com disciplinas, conteúdos e atividades.</p>
+              </div>
+              <span>↗</span>
+            </a>
+            <button class="shortcut-card search-card search-trigger" type="button">
+              <div>
+                <h2>Pesquisa</h2>
+                <p>Encontre cursos, unidades, notícias e serviços em poucos cliques.</p>
+              </div>
+              <span>⌕</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="areas">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Navegação por jornada</p>
+            <h2>Escolha sua área de interesse</h2>
+          </div>
+          <p>
+            Em vez de concentrar dezenas de links no topo, a proposta organiza a navegação por objetivos e contextos de uso.
+          </p>
+        </div>
+
+        <div class="areas-grid">
+          <article class="area-card" data-category="estudo">
+            <span class="area-tag">Graduação</span>
+            <h3>Vestibular, cursos e unidades</h3>
+            <p>Entrada clara para quem busca graduação presencial, EaD e informações de campus.</p>
+            <a href="#acessos">Ver acessos</a>
+          </article>
+
+          <article class="area-card" data-category="estudo">
+            <span class="area-tag">Pós-graduação</span>
+            <h3>Lato sensu e especializações</h3>
+            <p>Organização para cursos de atualização, especialização e formação continuada.</p>
+            <a href="#acessos">Explorar opções</a>
+          </article>
+
+          <article class="area-card" data-category="pesquisa">
+            <span class="area-tag">Mestrado e Doutorado</span>
+            <h3>Programas stricto sensu</h3>
+            <p>Foco nos programas, editais e informações de processo seletivo.</p>
+            <a href="https://www.mackenzie.br/processos-seletivos/mestrado-doutorado" target="_blank" rel="noopener noreferrer">Ver programas</a>
+          </article>
+
+          <article class="area-card" data-category="comunidade">
+            <span class="area-tag">Notícias e eventos</span>
+            <h3>Atualizações da instituição</h3>
+            <p>Painel editorial com destaque, filtros e leitura facilitada em qualquer dispositivo.</p>
+            <a href="https://www.mackenzie.br/noticias" target="_blank" rel="noopener noreferrer">Ler notícias</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="acessos">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Ações prioritárias</p>
+            <h2>Acessos rápidos</h2>
+          </div>
+          <div class="chip-group" role="tablist" aria-label="Filtrar acessos rápidos">
+            <button class="chip is-active" type="button" data-filter="todos">Todos</button>
+            <button class="chip" type="button" data-filter="academico">Acadêmico</button>
+            <button class="chip" type="button" data-filter="ingresso">Ingresso</button>
+            <button class="chip" type="button" data-filter="suporte">Suporte</button>
+          </div>
+        </div>
+
+        <div class="quick-grid" id="quick-grid">
+          <a class="quick-card" data-type="academico" href="https://institutopresbiteriano166326.rm.cloudtotvs.com.br/FrameHTML/Web/App/Edu/PortalEducacional/login/" target="_blank" rel="noopener noreferrer">
+            <h3>Portal do Aluno</h3>
+            <p>Acesso central para serviços acadêmicos e administrativos.</p>
+          </a>
+          <a class="quick-card" data-type="academico" href="https://www.mackenzie.br/aluno-e-antigo-aluno/moodle/moodle" target="_blank" rel="noopener noreferrer">
+            <h3>Moodle</h3>
+            <p>Ambiente virtual para atividades, materiais e avaliações.</p>
+          </a>
+          <a class="quick-card" data-type="ingresso" href="https://www.mackenzie.br/processos-seletivos/vestibular-graduacao" target="_blank" rel="noopener noreferrer">
+            <h3>Vestibular</h3>
+            <p>Informações sobre inscrição, calendário e cursos de graduação.</p>
+          </a>
+          <a class="quick-card" data-type="academico" href="#eventos">
+            <h3>Calendário Acadêmico</h3>
+            <p>Datas importantes, prazos e organização do semestre letivo.</p>
+          </a>
+          <a class="quick-card" data-type="academico" href="https://www.mackenzie.br/biblioteca" target="_blank" rel="noopener noreferrer">
+            <h3>Biblioteca</h3>
+            <p>Consulta a acervo, serviços, bases de dados e orientações.</p>
+          </a>
+          <a class="quick-card" data-type="suporte" href="https://www.mackenzie.br/atendimento/central-de-informacoes" target="_blank" rel="noopener noreferrer">
+            <h3>Atendimento</h3>
+            <p>Contato, FAQs e encaminhamento para os principais serviços.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="noticias">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Conteúdo editorial</p>
+            <h2>Notícias em leitura mais leve</h2>
+          </div>
+          <p>
+            Destaques organizados em cards com boa escaneabilidade, datas visíveis e separação visual clara entre editorias.
+          </p>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card featured">
+            <span class="news-category">Destaque</span>
+            <h3>Lançamento de clínica com atendimento jurídico aberto ao público</h3>
+            <p>
+              Exemplo de card principal com resumo objetivo, meta-informações e CTA visível para aprofundamento.
+            </p>
+            <footer>
+              <span>13 mar 2026</span>
+              <a href="https://www.mackenzie.br/noticias" target="_blank" rel="noopener noreferrer">Ler notícia</a>
+            </footer>
+          </article>
+
+          <article class="news-card">
+            <span class="news-category">Universidade</span>
+            <h3>Hackathon Acadêmico abre inscrições</h3>
+            <p>Bloco secundário para leituras rápidas sem competir visualmente com o destaque.</p>
+            <footer>
+              <span>12 mar 2026</span>
+              <a href="https://www.mackenzie.br/noticias" target="_blank" rel="noopener noreferrer">Ler</a>
+            </footer>
+          </article>
+
+          <article class="news-card">
+            <span class="news-category">Pesquisa</span>
+            <h3>Startup Day debate inteligência artificial no campus</h3>
+            <p>Distribuição em grade melhora a comparação e reduz a sensação de excesso de informação.</p>
+            <footer>
+              <span>10 mar 2026</span>
+              <a href="https://www.mackenzie.br/noticias" target="_blank" rel="noopener noreferrer">Ler</a>
+            </footer>
+          </article>
+
+          <article class="news-card">
+            <span class="news-category">Colégios</span>
+            <h3>Projetos estudantis e eventos da comunidade</h3>
+            <p>As categorias ajudam o usuário a encontrar rapidamente a editoria mais relevante.</p>
+            <footer>
+              <span>09 mar 2026</span>
+              <a href="https://www.mackenzie.br/noticias" target="_blank" rel="noopener noreferrer">Ler</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="eventos">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Agenda</p>
+            <h2>Eventos e datas importantes</h2>
+          </div>
+          <p>
+            Linha do tempo simples para destacar o que vence primeiro e apoiar a priorização do usuário.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="timeline-date">18 mar</span>
+            <div>
+              <h3>Prazo de rematrícula</h3>
+              <p>Alerta visual para prazos acadêmicos de alta relevância.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-date">22 mar</span>
+            <div>
+              <h3>Feira de cursos e carreiras</h3>
+              <p>Evento institucional com orientação para alunos e candidatos.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-date">30 mar</span>
+            <div>
+              <h3>Último dia para ajustes acadêmicos</h3>
+              <p>Exemplo de comunicação objetiva para reduzir dúvidas operacionais.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="suporte">
+      <div class="container support-grid">
+        <div>
+          <p class="eyebrow">Suporte</p>
+          <h2>Precisa de ajuda?</h2>
+          <p class="support-text">
+            O redesenho também prioriza orientação direta, linguagem clara e caminhos curtos para atendimento, dúvidas frequentes e serviços institucionais.
+          </p>
+        </div>
+
+        <div class="support-cards">
+          <a class="support-card support-link" href="https://www.mackenzie.br/atendimento/central-de-informacoes" target="_blank" rel="noopener noreferrer">
+            <span class="card-link-icon" aria-hidden="true">↗</span>
+            <h3>Atendimento geral</h3>
+            <p>Canal para dúvidas sobre processos acadêmicos, financeiros e serviços.</p>
+          </a>
+          <a class="support-card support-link" href="https://www.mackenzie.br/atendimento/central-de-informacoes" target="_blank" rel="noopener noreferrer">
+            <span class="card-link-icon" aria-hidden="true">↗</span>
+            <h3>FAQ</h3>
+            <p>Respostas rápidas para reduzir retrabalho e chamados desnecessários.</p>
+          </a>
+          <a class="support-card support-link" href="https://www.mackenzie.br/atendimento/central-de-informacoes" target="_blank" rel="noopener noreferrer">
+            <span class="card-link-icon" aria-hidden="true">↗</span>
+            <h3>Orientações digitais</h3>
+            <p>Guias de uso para Portal do Aluno, Moodle e demais sistemas.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Portal Mackenzie — Redesign</strong>
+        <p>Protótipo em HTML, CSS e JavaScript com foco em responsividade e usabilidade.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#topo">Voltar ao topo</a>
+        <a href="https://institutopresbiteriano166326.rm.cloudtotvs.com.br/FrameHTML/Web/App/Edu/PortalEducacional/login/" target="_blank" rel="noopener noreferrer">Portal do Aluno</a>
+        <a href="https://www.mackenzie.br/aluno-e-antigo-aluno/moodle/moodle" target="_blank" rel="noopener noreferrer">Moodle</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
